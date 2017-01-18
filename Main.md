@@ -5,7 +5,7 @@ To prepare development environment
 1. Download docker beta (at the time of the writing) version of docker for Windows (https://download.docker.com/win/beta/InstallDocker.msi)
 2. Install docker and switch to Windows containers by right clicking on task bar icon
 <BR>
-![](docs/images/capture.png)
+![](https://github.com/artisticcheese/artisticcheesecontainer/blob/master/docs/images/capture.png)
 <img src="/docs/images/capture.png" width="250">
 <BR>
 
