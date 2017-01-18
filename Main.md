@@ -6,7 +6,6 @@ To prepare development environment
 2. Install docker and switch to Windows containers by right clicking on task bar icon
 <BR>
 ![](https://github.com/artisticcheese/artisticcheesecontainer/blob/master/docs/images/capture.png)
-<img src="/docs/images/capture.png" width="250">
 <BR>
 
 3. If everything was done properly then you shall see white whale icon in taskbar
@@ -41,7 +40,7 @@ location of images on different drive then follow instructions below.
 2. Switch to daemon tab and click "Advanced". Put location of the drive/folder where you want your images to be stored at
 
 <BR>
-<img src="images/Capture1.PNG" width="350">
+![](https://github.com/artisticcheese/artisticcheesecontainer/blob/master/docs/images/Capture1.PNG)
 <BR>
 
 Next section <a href="basics-for-container.md">Basic Container Management</a>
