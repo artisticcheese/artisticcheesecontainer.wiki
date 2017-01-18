@@ -15,19 +15,18 @@ To prepare development environment
 1. Open Powershell prompt with administrative credentials and execute
 
 ```powershell
-Register-PSRepository -Name DockerPS-Dev -SourceLocation https://ci.appveyor.com/nuget/docker-powershell-dev
-Install-Module Docker -Repository DockerPS-Dev
+    Register-PSRepository -Name DockerPS-Dev -SourceLocation https://ci.appveyor.com/nuget/docker-powershell-dev
+    Install-Module Docker -Repository DockerPS-Dev
 ```
 
 2. To verify that both docker and powershell module for docker are installed properly execute following and check if you see network names `nat` in output
 
 ```powershell
-PS C:\WINDOWS\system32> get-containernet
-
-Id              Name            Driver
---              ----            ------
-a50d2102b691... nat             nat
-a7ab8d8c4df8... none            null
+   PS C:\WINDOWS\system32> get-containernet
+   Id              Name            Driver
+   --              ----            ------
+   a50d2102b691... nat             nat
+   a7ab8d8c4df8... none            null
 ```
 
 ## Some housekeeping
