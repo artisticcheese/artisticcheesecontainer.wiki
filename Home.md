@@ -43,4 +43,4 @@ location of images on different drive then follow instructions below.
 ![](https://github.com/artisticcheese/artisticcheesecontainer/blob/master/docs/images/Capture1.PNG)
 <BR>
 
-Next section <a href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Launching-first-container">Basic Container Management</a>
+Next section [Next Section](../Launching-first-container)
