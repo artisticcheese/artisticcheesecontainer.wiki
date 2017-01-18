@@ -18,7 +18,7 @@ Images can coexist side by side as long as combination of names/tags are unique.
 While image is being downloaded you can spy on process behind the scenes to understand what is happening in background.
 Download will in parallel pull all layers of image being asked to Temp Folder, extract them and put in docker images repository folder.
 
-<img src="images\Capture2.PNG" width="1600"> 
+<img src="https://github.com/artisticcheese/artisticcheesecontainer/blob/master/docs/images/Capture2.PNG" > 
 
 Once download is complete you can inspect result of it by checking what container images are available on your system for container instantiation
 ```powershell
