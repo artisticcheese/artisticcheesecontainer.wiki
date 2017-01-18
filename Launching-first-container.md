@@ -55,7 +55,7 @@ TotalSeconds
   51.6529112
 ```
 
-It took 50s on my machine. This is real OS with IIS which are completely independent from each other. Find IP address of one of those using steps above and use GET / request to verify
+It took 51s on my virtual x2 CPU machine. This is real OS with IIS which are completely independent from each other. Find IP address of one of those using steps above and use GET / request to verify
 
 ```powershell
 PS C:\Users\Administrator> (get-containerdetail serene_austin).NetworkSettings.Networks["nat"].IPAddress
