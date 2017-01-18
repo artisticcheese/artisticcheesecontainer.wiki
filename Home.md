@@ -1,4 +1,4 @@
-```
+```powershell
 Configuration IIS
 {
     Import-DscResource -ModuleName "PSDesiredStateConfiguration" 
