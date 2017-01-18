@@ -48,20 +48,11 @@ This is full blown OS with vanilla IIS installation running on your OS.
 To make things interesting check how much time it takes to launch 10 instances of operarting system with IIS on your dev environment
 
 ```
-PS C:\Users\Administrator> measure-command {1..10 | foreach-object {Invoke-ContainerImage -ImageIdOrName microsoft/iis -Detach}}
+PS C:\Users\Administrator> measure-command {1..10 | foreach-object {Invoke-ContainerImage -ImageIdOrName microsoft/iis -Detach}} | select TotalSeconds
 
-
-Days              : 0
-Hours             : 0
-Minutes           : 0
-Seconds           : 50
-Milliseconds      : 903
-Ticks             : 509032196
-TotalDays         : 0.000589157634259259
-TotalHours        : 0.0141397832222222
-TotalMinutes      : 0.848386993333333
-TotalSeconds      : 50.9032196
-TotalMilliseconds : 50903.2196
+TotalSeconds
+------------
+  51.6529112
 ```
 
 It took 50s on my machine. This is real OS with IIS which are completely independent from each other. Find IP address of one of those using steps above and use GET / request to verify
