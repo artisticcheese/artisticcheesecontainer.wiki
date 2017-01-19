@@ -22,11 +22,12 @@ To prepare development environment
 2. To verify that both docker and powershell module for docker are installed properly execute following and check if you see network names `nat` in output. This will be default network your new containers will be deployed to.
 
 ```powershell
-PS D:\docker> get-containernetwork
+PS C:\Users\Administrator> get-containernet
 
-Name    Id                                   Subnets           Mode        SourceMac DNSServers DNSSuffix
-----    --                                   -------           ----        --------- ---------- ---------
-nat     b1984dce-9382-4f48-8762-186f495ccdb9 {172.22.208.0/20} NAT
+Id              Name            Driver
+--              ----            ------
+2c5a8847d03d... nat             nat
+3cc8bbc684ad... none            null
 ```
 
 ## Some housekeeping
