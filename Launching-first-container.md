@@ -72,5 +72,4 @@ ETag           "ccd6e68e456cd21:0"
 Last-Modified  Wed, 11 Jan 2017 20:01:55 GMT
 Server         Microsoft-IIS/10.0
 ```
-
-Next section will involve logging into invidual container and looking around
+<https://github.com/artisticcheese/artisticcheesecontainer/wiki/Logging-into-running-container>
