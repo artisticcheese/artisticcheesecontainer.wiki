@@ -27,7 +27,6 @@ PS D:\docker> get-containernetwork
 Name    Id                                   Subnets           Mode        SourceMac DNSServers DNSSuffix
 ----    --                                   -------           ----        --------- ---------- ---------
 nat     b1984dce-9382-4f48-8762-186f495ccdb9 {172.22.208.0/20} NAT
-Bridged 7d445f2b-25e2-4a5a-95f1-e2e51b5ccab1                   Transparent
 ```
 
 ## Some housekeeping
