@@ -6,6 +6,6 @@
 <LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/launching first container">Launching first container</A>
 <LI><a href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Logging-into-running-container">Logging into container</A>
 </UL>
-<LI>[Customise Containers](https://github.com/artisticcheese/artisticcheesecontainer/wiki/Customizing-Containersi) 
+<LI>[Customise Containers](https://github.com/artisticcheese/artisticcheesecontainer/wiki/Customizing-Containers) 
 <UL>
-<LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Customizing-Containersi">Customising Networking</A>
+<LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Customizing-Containers">Customising Networking</A>
