@@ -7,4 +7,5 @@
 <LI><a href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Logging-into-running-container">Logging into container</A>
 </UL>
 <LI>[Customise Containers](https://github.com/artisticcheese/artisticcheesecontainer/wiki/Customizing-Containersi) 
-    + [Customise Networking](https://github.com/artisticcheese/artisticcheesecontainer/wiki/Customizing-Containersi) 
+<UL>
+<LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Customizing-Containersi">Customising Networking</A>
