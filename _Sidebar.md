@@ -1,5 +1,5 @@
 <OL>
-<LI>[Basic Operations for Windows Containers](https://github.com/artisticcheese/artisticcheesecontainer/wiki)
+<LI>[Basic Operations](https://github.com/artisticcheese/artisticcheesecontainer/wiki)
 <UL>
 <LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki">Setting up development environment</A>
 <LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/download images">Download Images</A>
