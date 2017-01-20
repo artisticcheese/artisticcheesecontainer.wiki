@@ -62,6 +62,22 @@ StatusCode
        200
 ```
 
+For `nat` network type you have to create port forwarding when you launch container for container endpoint to be accessible from outside of container host. 
+
+Via docker powershell module this is done in following steps. This maps Container Host port 8080 to port 80 on container.
+
+```powershell
+Import-module docker
+$config = [Docker.DotNet.Models.Config]::new()
+($config.ExposedPorts  = [System.Collections.Generic.Dictionary[string,object]]::new()).Add("80/tcp", $null)
+$hostConfig = [Docker.DotNet.Models.HostConfig]::new()
+$pb = new-object Docker.DotNet.Models.PortBinding
+$pb.HostPort = "8080"
+$hostConfig.PortBindings = [System.Collections.Generic.Dictionary[string, System.Collections.Generic.iList[Docker.DotNet.Models.PortBinding]]]::new()
+$hostConfig.PortBindings.Add("80/tcp",[System.Collections.Generic.List[Docker.DotNet.Models.PortBinding]]::new([Docker.DotNet.Models.PortBinding[]]@($pb)))
+Run-ContainerImage -ImageIdOrName "microsoft/iis:latest" -Configuration $config -Detach -HostConfiguration $hostConfig -Name $pb.HostPort  
+```
+
 
 
 
