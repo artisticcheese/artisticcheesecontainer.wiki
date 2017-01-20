@@ -8,5 +8,5 @@
 </UL>
 <LI>[Customise Containers](https://github.com/artisticcheese/artisticcheesecontainer/wiki/Customizing-Containers) 
 <UL>
-<LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Customizing-Containers">Customise etworking</A>
+<LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Customizing-Containers">Customise networking</A>
 <LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Customize-file-system">Customize file system</A>
