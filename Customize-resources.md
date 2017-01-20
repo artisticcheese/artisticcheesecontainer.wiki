@@ -25,7 +25,7 @@ PS C:\Users\admin> get-counter "\Hyper-V Hypervisor Virtual Processor($($ID):Hv 
 
 Timestamp                 CounterSamples
 ---------                 --------------
-1/20/2017 2:11:25 PM      \\gsuvalia-mobl3\hyper-v hypervisor virtual
+1/20/2017 2:11:25 PM      \\computer\hyper-v hypervisor virtual
                           processor(0eb0dfa74a611e2d122f84fa36e0387b034cd08e6f35a62cf20d22a2df28717a:hv vp 0)\% guest run
                           time :
                           32.8063423242168
