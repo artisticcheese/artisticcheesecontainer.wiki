@@ -77,9 +77,11 @@ $hostConfig.PortBindings = [System.Collections.Generic.Dictionary[string, System
 $hostConfig.PortBindings.Add("80/tcp",[System.Collections.Generic.List[Docker.DotNet.Models.PortBinding]]::new([Docker.DotNet.Models.PortBinding[]]@($pb)))
 Run-ContainerImage -ImageIdOrName "microsoft/iis:latest" -Configuration $config -Detach -HostConfiguration $hostConfig -Name $pb.HostPort  
 ```
+To verify your port mappings you can use `docker ps` command which will output conveniently port mappings from container host into container
 
-
-
-
-
+```
+PS C:\Windows\system32> docker ps
+CONTAINER ID        IMAGE                  COMMAND                   CREATED             STATUS              PORTS                   NAMES
+32561bf36d76        microsoft/iis:latest   "C:\\ServiceMonitor..."   7 seconds ago       Up 3 seconds        0.0.0.0:8080->80/tcp    8080
+```
 
