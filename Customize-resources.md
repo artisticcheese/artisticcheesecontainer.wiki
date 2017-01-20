@@ -18,7 +18,7 @@ Run-ContainerImage -ImageIdOrName "artisticcheese/iis:latest" -Configuration $co
 Once you launch the container issue following request to container `http://<computerIP>:8080/pi/service.svc/pi/40000` this will bring CPU within container to 100. Issue several requests at the same time (since your container will x2 CPU by default and this will only load one CPU to 100).
 
 To verify throttling happening, execute `Get-Counter` cmdlet and point to virtual CPU which was assigned to your container by following this steps:<BR>
-Get container ID of running container `$ID = (get-container -Name 8080).ID` and then pull perfmon counter for virtual CPU 0 on running container 
+Get container ID of running container `$ID = (get-container -Name 8080).ID` and then pull perfmon counter for virtual CPU 0 on running container. You can verify that CPU is in fact restricted to 33% set in Hostconfig
 
 ```powershell
 PS C:\Users\admin> get-counter "\Hyper-V Hypervisor Virtual Processor($($ID):Hv VP 0)\% Guest Run Time"
