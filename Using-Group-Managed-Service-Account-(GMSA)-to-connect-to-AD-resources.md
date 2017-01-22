@@ -1,7 +1,7 @@
 Create GMSA account in AD
 
 ```powershell
-IMport-module ActiveDirectory
+Import-module ActiveDirectory
 Add-KdsRootKey –EffectiveTime ((get-date).addhours(-10));
 New-ADServiceAccount -Name container_host -DNSHostName servicefabric.artisticcheese.local -PrincipalsAllowedToRetrieveManagedPassword "Domain Controllers",
  "domain admins", "CN=Container Hosts,CN=Builtin, DC=artisticcheese, DC=local" -KerberosEncryptionType RC4, AES128, AES256
