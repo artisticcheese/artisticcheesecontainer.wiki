@@ -1,4 +1,17 @@
-Create GMSA account in AD
+Windows containers running on computers joined to domain has unique feature which allows them to retain some domain membership advantages without actually being part of domain.<BR>
+You will be able to authenticate to Active Directory resources from Windows container which is not part of your domain. For this to work certain prerequisites needs to be met.<BR>
+For once your container hosts shall be part of Active Directory and you shall be able to utilize Group Managed Service Accounts (<https://technet.microsoft.com/en-us/library/hh831782%28v=ws.11%29.aspx?f=255&MSPPError=-2147217396>)
+Steps below will walk you through that process. My specific environment is described as below
+<UL>
+<LI>Active Directory in Windows 2012 mode.
+<LI>Domain name is `artisticcheese.local`
+<LI>3 domain members named ContainerHost1, ContainerHost2, ContainerHost3.
+<LI>ContainerHost1 and ContainerHost2 will be used to test GMSA account connectivity
+<LI>ContainerHost3 runs SQL Express edition and will be used as a target for GMSA account connectivity
+</UL>
+
+<OL>
+<LI>Create GMSA account in AD </LI>
 
 ```powershell
 Import-module ActiveDirectory
@@ -6,7 +19,7 @@ Add-KdsRootKey –EffectiveTime ((get-date).addhours(-10));
 New-ADServiceAccount -Name container_host -DNSHostName servicefabric.artisticcheese.local -PrincipalsAllowedToRetrieveManagedPassword "Domain Controllers",
  "domain admins", "CN=Container Hosts,CN=Builtin, DC=artisticcheese, DC=local" -KerberosEncryptionType RC4, AES128, AES256
 ```
-Add your computers to that security group and verify their membership
+<LI>Add your computers to that security group and verify their membership</LI>
 ```powershell
 Get-ADGroupMember -Identity "CN=Container Hosts,CN=Builtin, DC=artisticcheese, DC=local"
 distinguishedName : CN=CONTAINERHOST2,CN=Computers,DC=artisticcheese,DC=local
@@ -26,7 +39,7 @@ SID               : S-1-5-21-2047204889-2527894210-3918991376-1111
 
 You need to reboot computers which are part of "Container Hosts" group for settings to take effect.
 
-Install GMSA account on servers which will use it. 
+<LI>Install GMSA account on servers which will use it. </LI>
 
 ```powershell
 Enable-WindowsOptionalFeature -FeatureName ActiveDirectory-Powershell -online -all
@@ -47,6 +60,7 @@ If you don't redirect docker images folder then you don't need to do anything el
 ```powershell
 Move-Item (Get-CredentialSpec).Path -Destination E:\images\credentialspecs
 ```
+<LI>Launch docker with GMSA account</LI>
 Now when you will be launching your docker container you would have specify additional configuration to utilize this service account like below 
 
 ```powershell
@@ -64,7 +78,7 @@ artisticcheese.local. (1)
 The command completed successfully
 ```
 
-
+<LI>Test GMSA account</LI>
 Login into your container via `Enter-PSsession` inside ISE (important since this will allow you to edit files remotely). Once inside container perform
 
 ```poweshell
@@ -127,7 +141,7 @@ Description: An unhandled exception occurred during the execution of the current
 Exception Details: System.Data.SqlClient.SqlException: VIEW SERVER STATE permission was denied on object 'server', database 'master'.
 The user does not have permission to perform this action.
 ```
-
+<LI>Modify SQL to allow GMSA account to connect</LI>
 On SQL server create SQL login for your GMSA account and add it to "Sysadmin" role since our test code will pull some privileged data off SQL (accounts and protocols which are used to login to SQL)
 
 ```
