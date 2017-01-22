@@ -24,29 +24,65 @@ SamAccountName    : CONTAINERHOST1$
 SID               : S-1-5-21-2047204889-2527894210-3918991376-1111
 ```
 
-You need to reboot comptuers which are part of "Container Hosts" group for settings to take effect.
+You need to reboot computers which are part of "Container Hosts" group for settings to take effect.
 
+Install GMSA account on servers which will use it. 
 
+```powershell
+Enable-WindowsOptionalFeature -FeatureName ActiveDirectory-Powershell -online -all
+Get-ADServiceAccount -Identity container_host 
+Install-ADServiceAccount -Identity container_host
+Test-AdServiceAccount -Identity container_host
+```
+If everything is ok you need to create credential spec file which will be passed to docker during instantiation time to utilize this service account. Script below downloads module which will create this file from Microsoft github account and will create a JSON file containing required data
 
-Create Windows login for GMSA account
+```powershell
+Invoke-WebRequest "https://raw.githubusercontent.com/Microsoft/Virtualization-Documentation/live/windows-server-container-tools/ServiceAccounts/CredentialSpec.psm1" -UseBasicParsing -OutFile $env:TEMP\cred.psm1
+import-module $env:temp\cred.psm1
+New-CredentialSpec -Name Gmsa -AccountName container_host
+#This will return location and name of JSON file
+Get-CredentialSpec
+```
+If you don't redirect docker images folder then you don't need to do anything else. If you do (if you moved docker images to different drive via "graph" property) then you need to move resulting JSON file to whatever path your redirected your images to.
+```powershell
+Move-Item (Get-CredentialSpec).Path -Destination E:\images\credentialspecs
+```
+Now when you will be launching your docker container you would have specify additional configuration to utilize this service account like below 
+
+```powershell
+Import-module docker
+$hostConfig = [Docker.DotNet.Models.HostConfig]::new()
+($hostconfig.SecurityOpt  = [System.Collections.Generic.List[string]]::new()).Add("credentialspec=file://gmsa.json")
+Run-ContainerImage -ImageIdOrName "microsoft/iis:latest" -HostConfiguration $hostConfig -Name iis -Detach
+```powershell
+
+Login into running docker container and check if in fact you can communicated to Active Directory. Execute `nltest /parentdomain` to verify
+
+```
+nltest /parentdomain
+artisticcheese.local. (1)
+The command completed successfully
+```
+
+On SQL server create SQL login for your GMSA account and add it to "Sysadmin" role since our test code will pull some privileged data off SQL (accounts and protocols which are used to login to SQL)
+
 ```
 CREATE LOGIN [artisticcheese\container_host$] FROM WINDOWS
 sp_addsrvRolemember "artisticcheese\container_host$", "sysadmin"
 ```
 
+Login into your container via `Enter-PSsession` inside ISE (important since this will allow you to edit files remotely). Once inside container perform
+
+```poweshell
+#This installs ASP.NET
+Add-WindowsFeature Web-Asp-Net45
+cd C:\inetpub\wwwroot
+New-Item -ItemType File -Name sqlquery.aspx
+#This will launch new tab in your ISE editor but the file you will be editing is located inside container
+psedit .\sqlquery.aspx
 ```
-Server Error in '/' Application.
 
-VIEW SERVER STATE permission was denied on object 'server', database 'master'.
-The user does not have permission to perform this action.
-
-Description: An unhandled exception occurred during the execution of the current web request. Please review the stack trace for more information about the error and where it originated in the code. 
-
-Exception Details: System.Data.SqlClient.SqlException: VIEW SERVER STATE permission was denied on object 'server', database 'master'.
-The user does not have permission to perform this action.
-```
-After fixing permissions
-
+Onece opened paste code below in `sqlquery.aspx` and save
 
 ```ASPX
 <%@ Page Language="C#" %>
@@ -72,6 +108,20 @@ After fixing permissions
   }
 </script>
 ```
+
+```
+Server Error in '/' Application.
+
+VIEW SERVER STATE permission was denied on object 'server', database 'master'.
+The user does not have permission to perform this action.
+
+Description: An unhandled exception occurred during the execution of the current web request. Please review the stack trace for more information about the error and where it originated in the code. 
+
+Exception Details: System.Data.SqlClient.SqlException: VIEW SERVER STATE permission was denied on object 'server', database 'master'.
+The user does not have permission to perform this action.
+```
+After fixing permissions
+
 Page output 
 ```
 Shared memory	TSQL	NTLM	SQLServerCEIP
