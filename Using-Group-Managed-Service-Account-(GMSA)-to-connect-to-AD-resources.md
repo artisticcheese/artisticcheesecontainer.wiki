@@ -64,12 +64,6 @@ artisticcheese.local. (1)
 The command completed successfully
 ```
 
-On SQL server create SQL login for your GMSA account and add it to "Sysadmin" role since our test code will pull some privileged data off SQL (accounts and protocols which are used to login to SQL)
-
-```
-CREATE LOGIN [artisticcheese\container_host$] FROM WINDOWS
-sp_addsrvRolemember "artisticcheese\container_host$", "sysadmin"
-```
 
 Login into your container via `Enter-PSsession` inside ISE (important since this will allow you to edit files remotely). Once inside container perform
 
@@ -78,12 +72,22 @@ Login into your container via `Enter-PSsession` inside ISE (important since this
 Add-WindowsFeature Web-Asp-Net45
 cd C:\inetpub\wwwroot
 New-Item -ItemType File -Name sqlquery.aspx
+New-Item -ItemType File -Name web.config
 #This will launch new tab in your ISE editor but the file you will be editing is located inside container
 psedit .\sqlquery.aspx
 ```
 
-Onece opened paste code below in `sqlquery.aspx` and save
+Onece opened paste code below in `sqlquery.aspx` and `web.config' and save
+web.config
+```XML
+<configuration>
+    <system.web>
+        <customErrors mode="Off"/>
+    </system.web>
+</configuration>
+```
 
+sqlquery.aspx
 ```ASPX
 <%@ Page Language="C#" %>
 <%@ Import Namespace="System.Data" %>
@@ -99,7 +103,7 @@ Onece opened paste code below in `sqlquery.aspx` and save
           cn.Open();
           SqlDataReader rdr = cmd.ExecuteReader(CommandBehavior.CloseConnection);
           Response.Write("<TABLE>");
-           while (rdr.Read())
+           while (rdr.Read()) 
             {
                 
                 Response.Write(String.Format("<TR><TD>{0}</TD><TD>{1}</TD><TD>{2}</TD><TD>{3}</TD></TR>", rdr.GetString(0), rdr.GetString(1), rdr.GetString(2), rdr.GetString(3)));
@@ -108,6 +112,9 @@ Onece opened paste code below in `sqlquery.aspx` and save
   }
 </script>
 ```
+
+Open browser on host try to navigate to your container (http://172.25.71.59/sqlquery.aspx) in my case. You shall be receiving error message regarding authentication since you did not actually create SQL logins for this GMSA account like below. 
+
 
 ```
 Server Error in '/' Application.
@@ -120,6 +127,16 @@ Description: An unhandled exception occurred during the execution of the current
 Exception Details: System.Data.SqlClient.SqlException: VIEW SERVER STATE permission was denied on object 'server', database 'master'.
 The user does not have permission to perform this action.
 ```
+
+On SQL server create SQL login for your GMSA account and add it to "Sysadmin" role since our test code will pull some privileged data off SQL (accounts and protocols which are used to login to SQL)
+
+```
+CREATE LOGIN [artisticcheese\container_host$] FROM WINDOWS
+sp_addsrvRolemember "artisticcheese\container_host$", "sysadmin"
+```
+
+
+
 After fixing permissions
 
 Page output 
