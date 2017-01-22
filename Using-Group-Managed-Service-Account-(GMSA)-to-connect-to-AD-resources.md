@@ -19,7 +19,7 @@ Add-KdsRootKey –EffectiveTime ((get-date).addhours(-10));
 New-ADServiceAccount -Name container_host -DNSHostName servicefabric.artisticcheese.local -PrincipalsAllowedToRetrieveManagedPassword "Domain Controllers",
  "domain admins", "CN=Container Hosts,CN=Builtin, DC=artisticcheese, DC=local" -KerberosEncryptionType RC4, AES128, AES256
 ```
-<LI>Add your computers to that security group and verify their membership</LI>
+<LI>Add container hosts computers to identified security group and verify their membership</LI>
 ```powershell
 Get-ADGroupMember -Identity "CN=Container Hosts,CN=Builtin, DC=artisticcheese, DC=local"
 distinguishedName : CN=CONTAINERHOST2,CN=Computers,DC=artisticcheese,DC=local
