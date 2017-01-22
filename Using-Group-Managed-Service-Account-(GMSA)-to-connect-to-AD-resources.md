@@ -1,6 +1,6 @@
 Windows containers running on computers joined to domain has unique feature which allows them to retain some domain membership advantages without actually being part of domain.<BR>
 You will be able to authenticate to Active Directory resources from Windows container which is not part of your domain. For this to work certain prerequisites needs to be met.<BR>
-For once your container hosts shall be part of Active Directory and you shall be able to utilize Group Managed Service Accounts (<https://technet.microsoft.com/en-us/library/hh831782%28v=ws.11%29.aspx?f=255&MSPPError=-2147217396>)
+For once your container hosts shall be part of Active Directory and you shall be able to utilize Group Managed Service Accounts. (<https://technet.microsoft.com/en-us/library/hh831782%28v=ws.11%29.aspx?f=255&MSPPError=-2147217396>)<BR>
 Steps below will walk you through that process. My specific environment is described as below
 <UL>
 <LI>Active Directory in Windows 2012 mode.
