@@ -43,8 +43,11 @@ After fixing permissions
   }
 </script>
 ```
-
-
-
-
-After
+Page output 
+```
+Shared memory	TSQL	NTLM	SQLServerCEIP
+Shared memory	TSQL	NTLM	Microsoft SQL Server Management Studio
+TCP	TSQL	NTLM	containerTest
+Shared memory	TSQL	NTLM	Microsoft SQL Server Management Studio - Query
+Shared memory	TSQL	NTLM	Microsoft SQL Server Management Studio - Query
+```
