@@ -54,7 +54,7 @@ Import-module docker
 $hostConfig = [Docker.DotNet.Models.HostConfig]::new()
 ($hostconfig.SecurityOpt  = [System.Collections.Generic.List[string]]::new()).Add("credentialspec=file://gmsa.json")
 Run-ContainerImage -ImageIdOrName "microsoft/iis:latest" -HostConfiguration $hostConfig -Name iis -Detach
-```powershell
+```
 
 Login into running docker container and check if in fact you can communicated to Active Directory. Execute `nltest /parentdomain` to verify
 
