@@ -157,3 +157,46 @@ TCP	        TSQL	NTLM	containerTest
 Shared memory	TSQL	NTLM	Microsoft SQL Server Management Studio - Query
 Shared memory	TSQL	NTLM	Microsoft SQL Server Management Studio - Query
 ```
+
+<LI>Accessing file system using GSMA account</LI>
+The same type of access can be also used for another frequently used feature of domain joined IIS server, that is ability to write to shares using Application Pool account.<BR>
+On ContainerHost3 server we are going to create shared folder and will provide GMSA account RW permissions to it.
+```powershell
+new-item -Type Directory -Path e:\test
+New-SmbShare -Name "test" -Path "e:\test" -FullAccess "everyone"
+```
+We are going to restrict write via NTFS permissions instead of share permissions.
+Add ACL for folder to allow GSMA account to write to that folder
+
+```powershell
+$rule=new-object System.Security.AccessControl.FileSystemAccessRule @("artisticcheese\container_host$","Fullcontrol","Allow")
+$acl = get-acl E:\test
+$acl.SetAccessRule($rule)
+$acl | set-acl e:\test
+```
+
+Create file named `write-file.aspx` inside your container with following code using the same steps as above which were used for SQL GSMA account.
+
+```ASPX
+<%@ Page Language="C#" %>
+<script runat="server">
+  protected void Page_Load(object sender, EventArgs e)
+{
+string lines = "Hello from container";
+System.IO.StreamWriter file = new System.IO.StreamWriter("\\\\192.168.1.188\\test\\test.txt");
+file.WriteLine(lines);
+file.Close();
+}
+</SCRIPT>
+```
+
+Execute this file via calling it in browser. It shall create file on your ContainerHost3 server. Check owner of this file which shall reading as your GSMA account. This verifies 
+
+```
+C:\Windows\system32> get-acl E:\test\test.txt | select Owner
+
+Owner                         
+-----                         
+ARTISTICCHEESE\container_host$
+```
+
