@@ -77,8 +77,8 @@ New-Item -ItemType File -Name web.config
 psedit .\sqlquery.aspx
 ```
 
-Onece opened paste code below in `sqlquery.aspx` and `web.config' and save
-web.config
+Onece opened paste code below in `sqlquery.aspx` and `web.config` and save <BR>
+__web.config__
 ```XML
 <configuration>
     <system.web>
@@ -87,7 +87,7 @@ web.config
 </configuration>
 ```
 
-sqlquery.aspx
+__sqlquery.aspx__
 ```ASPX
 <%@ Page Language="C#" %>
 <%@ Import Namespace="System.Data" %>
@@ -135,15 +135,11 @@ CREATE LOGIN [artisticcheese\container_host$] FROM WINDOWS
 sp_addsrvRolemember "artisticcheese\container_host$", "sysadmin"
 ```
 
-
-
-After fixing permissions
-
-Page output 
+Execute again the same page and you shall be seeing successfull page return with information that you do in fact connect to SQL server via GMSA and utilizing NTLM for authentication.
 ```
 Shared memory	TSQL	NTLM	SQLServerCEIP
 Shared memory	TSQL	NTLM	Microsoft SQL Server Management Studio
-TCP	TSQL	NTLM	containerTest
+TCP	        TSQL	NTLM	containerTest
 Shared memory	TSQL	NTLM	Microsoft SQL Server Management Studio - Query
 Shared memory	TSQL	NTLM	Microsoft SQL Server Management Studio - Query
 ```
