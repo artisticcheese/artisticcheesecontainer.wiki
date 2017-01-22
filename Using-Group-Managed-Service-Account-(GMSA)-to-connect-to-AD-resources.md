@@ -1,3 +1,32 @@
+Create GMSA account in AD
+
+```powershell
+IMport-module ActiveDirectory
+Add-KdsRootKey –EffectiveTime ((get-date).addhours(-10));
+New-ADServiceAccount -Name container_host -DNSHostName servicefabric.artisticcheese.local -PrincipalsAllowedToRetrieveManagedPassword "Domain Controllers",
+ "domain admins", "CN=Container Hosts,CN=Builtin, DC=artisticcheese, DC=local" -KerberosEncryptionType RC4, AES128, AES256
+```
+Add your computers to that security group and verify their membership
+```powershell
+Get-ADGroupMember -Identity "CN=Container Hosts,CN=Builtin, DC=artisticcheese, DC=local"
+distinguishedName : CN=CONTAINERHOST2,CN=Computers,DC=artisticcheese,DC=local
+name              : CONTAINERHOST2
+objectClass       : computer
+objectGUID        : 7e706822-fe8b-496f-9a1f-01dc8d028c87
+SamAccountName    : CONTAINERHOST2$
+SID               : S-1-5-21-2047204889-2527894210-3918991376-1112
+
+distinguishedName : CN=CONTAINERHOST1,CN=Computers,DC=artisticcheese,DC=local
+name              : CONTAINERHOST1
+objectClass       : computer
+objectGUID        : 4863a778-84e9-4907-b92f-7656ca6fe840
+SamAccountName    : CONTAINERHOST1$
+SID               : S-1-5-21-2047204889-2527894210-3918991376-1111
+```
+
+You need to reboot comptuers which are part of "Container Hosts" group for settings to take effect.
+
+
 
 Create Windows login for GMSA account
 ```
