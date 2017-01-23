@@ -170,7 +170,7 @@ Run image
 
 See results of building new image, that is presense of Features you asked for in DSC file as well as Chocolatey as package provider
 ```powershell
-PS C:\Users\gsuvalia> Enter-PSSession -ContainerId (Get-container iis).ID -RunAsAdministrator
+PS C:\Users\admin> Enter-PSSession -ContainerId (Get-container iis).ID -RunAsAdministrator
 [a247d83ba996...]: PS C:\Users\ContainerAdministrator\Documents> get-windowsfeature "Web-Http-Tracing"
 
 Display Name                                            Name                       Install State
