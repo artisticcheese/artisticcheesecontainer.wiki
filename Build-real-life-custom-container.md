@@ -4,15 +4,17 @@ In last article I have shown how to build custom image with some prerequisites f
 <OL>
 <LI>Include content in image and configure application
 `dockerfile` for this images is below
-```dockefile
+```dockerfile
 #We are basing off not Microsoft but our own image built in last step
 FROM artisticcheese/base
 #Adding 2 scripts to image, contents of each will be shown below
 ADD startup.ps1 ./startup.ps1
 ADD iis.ps1 ./iisconfig.ps1
-#Copying website content which is available at 
+#Copying website content which is available at https://github.com/artisticcheese/artisticcheesecontainer/tree/master/content
 COPY /content/ c:/inetpub/wwwroot/content/
+#Creating website and application pool
 RUN powershell.exe .\iisconfig.ps1
+#Entry point is modified to perform some provisioning at startup (creating local administrator account)
 ENTRYPOINT powershell.exe c:\startup.ps1; del c:\startup.ps1; C:\ServiceMonitor.exe w3svc
 EXPOSE 80
 ```
