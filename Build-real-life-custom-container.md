@@ -85,8 +85,12 @@ This shall launch and image which on start up will be provided username/password
 <IMG SRC = "https://github.com/artisticcheese/artisticcheesecontainer/raw/master/docs/images/iis.PNG">
 <LI>Connect via Server Manager to your container
 <IMG SRC = "https://github.com/artisticcheese/artisticcheesecontainer/raw/master/docs/images/Capture%20(2).PNG">
+Right click on your server and choose "Manage As ...".
+<IMG SRC = "https://github.com/artisticcheese/artisticcheesecontainer/raw/master/docs/images/Capture1%20(2).PNG">
+Type your username prepending it with IP address of your container<BR>
+<IMG SRC = "https://github.com/artisticcheese/artisticcheesecontainer/raw/master/docs/images/Capture2%20(2).PNG">
 
-
+If everything is successful you shall be able to see event viewer entries as well services tab etc.
 
 
 
