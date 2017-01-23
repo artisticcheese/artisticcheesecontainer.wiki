@@ -12,3 +12,5 @@
 <LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Customize-file-system">Customize file system</A>
 <LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Customize-resources">Customize resources</A>
 <LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Using-Group-Managed-Service-Account-(GMSA)-to-connect-to-AD-resources">Accessing Active Directory</A>
+</UL>
+<LI>[Build your own images](https://github.com/artisticcheese/artisticcheesecontainer/wiki/Customizing-Containers) 
