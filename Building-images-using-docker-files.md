@@ -1,10 +1,7 @@
 `Dockerfile` files are set of instructions which you pass to docker engine to inform it how to build your image.<BR>
 `Dockerfile` reference is available here (<https://docs.docker.com/engine/reference/builder/>)<BR>
 For the purpouse of demonstration and learning I will be building an image called `artisticcheese/base` using `dockerfile`. My base image will consist of series of steps for preparation for the image which I will use later any other images I will deploying.
-My `dockerfile` is below.
-First list informs that my `base` image is `microsoft\iis` which is vaniall IIS install Microsoft provides as starting image from docker hub.
-Second line informs that I want to copy file from folder where my `dockerfile` is located into new image
-Third like 
+`dockerfile`
 ```Dockerfile
 # This my base image that is vanilla IIS install provided by Microsoft from docker hub.
 FROM microsoft/iis
