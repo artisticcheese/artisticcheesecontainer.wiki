@@ -188,3 +188,15 @@ msu                      3.0.0.0
 NuGet                    2.8.5.208        Destination, ExcludeVersion, Scope, SkipDependencies, Headers, FilterOnTag, Contains, AllowPrereleaseVersions, ConfigFile, SkipValidate
 PowerShellGet            1.0.0.1          PackageManagementProvider, Type, Scope, AllowClobber, SkipPublisherCheck, InstallUpdate, NoPathUpdate, Filter, Tag, Includes, DscResource, RoleCapability, Command, Pub... Programs                 3.0.0.0          IncludeWindowsInstaller, IncludeSystemComponent
 ```
+
+You can examine how your actions changed the size of resulting image by executing `docker history artisticcheese/base`. This command shows what layers your image is comprised of and how much each additional action added to overall image size. As you can see those DSC runs only added about 200 Kb to overall image size.
+
+```
+PS C:\Users\admin> docker history artisticcheese/base
+IMAGE               CREATED             CREATED BY                                      SIZE                COMMENT
+2bf963f532ec        47 minutes ago      cmd /S /C powershell.exe .\serverconfig.ps1;    41 kB
+76e1dcf980c4        53 minutes ago      cmd /S /C #(nop) ADD file:a52b365c0cea950c...   177 kB
+7d4c79e586fd        11 days ago         cmd /S /C #(nop)  ENTRYPOINT ["C:\\Service...   280 MB
+<missing>           11 days ago         cmd /S /C #(nop) ADD file:d1c2ff374479851d...   1.88 GB
+<missing>           11 days ago         cmd /S /C powershell -Command Add-WindowsF...   7.68 GB
+```
