@@ -69,3 +69,21 @@ $hostConfig.PortBindings = [System.Collections.Generic.Dictionary[string, System
 $hostConfig.PortBindings.Add("80/tcp",[System.Collections.Generic.List[Docker.DotNet.Models.PortBinding]]::new([Docker.DotNet.Models.PortBinding[]]@($pb)))
 Run-ContainerImage -ImageIdOrName "artisticcheese/iis:Version2" -Configuration $config -Detach -name "version2"  -HostConfiguration $hostConfig
 ```
+Check that both containers are running. `docker ps` provides better view of running containers outlining both image container is based off as well as port mapping.
+```
+PS D:\docker> docker ps
+                    CONTAINER ID        IMAGE                         COMMAND                  CREATED              STATUS              PORTS                  NAMES
+8b8c4d2d99d0        artisticcheese/iis:Version2   "cmd /S /C 'powers..."   About a minute ago   Up 47 seconds       0.0.0.0:8082->80/tcp   version2
+bb8e58bfeeba        artisticcheese/iis:Version1   "cmd /S /C 'powers..."   32 minutes ago       Up 31 minutes       0.0.0.0:8081->80/tcp   version1
+```
+
+Issue the same request to verify you in fact have corrected version running on port 8082.
+```powershell
+PS C:\Windows\system32> Invoke-WebRequest 192.168.1.231:8082/pi/service.svc/pi/40 | select Content
+Content
+-------
+"3.1415926535897932384626433832795028841971"
+```
+As you can see you can perfectly happy running containers side by side just using different image tags. This is obviously helpfull both for development and rollout in production since you mix and match versions of applications and switch between them at will.
+
+
