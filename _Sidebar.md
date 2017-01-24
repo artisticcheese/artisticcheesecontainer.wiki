@@ -18,4 +18,4 @@
 <LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Build-your-image-by-committing-images">Build by commit</A>
 <LI><a href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Building-images-using-docker-files">Use dockerfiles</A>
 <LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Build-real-life-custom-container">Build production container</A>
-<LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Using-image-tags-for-deploying-different-versions-of-container">Using tags to version images</A>
+<LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Using-image-tags-for-deploying-different-versions-of-container">Using tags to versioning</A>
