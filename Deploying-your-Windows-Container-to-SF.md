@@ -14,7 +14,11 @@ Important parts to pay attention to application manifest file are:
 <Parameter Name="PI_InstanceCount" DefaultValue="-1" />
 ```
 Default value of -1 will deploy your container to every available SF host, so with 3 hosts you will have 3 containers running.<BR>
-* Version number of all XML files. `<ApplicationManifest ApplicationTypeName="Application2Type" ApplicationTypeVersion="1.0.0"`. <BR> If you plan to redeploy application those number should be changed. Numbers are not integers and SF does not rely on any sort of analysis of those numbers to decide which version you want to deploy. All what is important is that it's different from existing version already deployed to SF.
+* Version number of all XML files. 
+```xml
+<ApplicationManifest ApplicationTypeName="Application2Type" ApplicationTypeVersion="1.0.0"
+``` <BR>
+If you plan to redeploy application those number should be changed. Numbers are not integers and SF does not rely on any sort of analysis of those numbers to decide which version you want to deploy. All what is important is that it's different from existing version already deployed to SF.
 
 Modify application manifest to specify which port your container will be listening on (port 80 in our case). 
 ```xml
