@@ -25,4 +25,5 @@
 <UL>
 <LI><a Href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Setting-up-Azure-Service-Fabric">Installing Service Fabric</a>
 <LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Deploying-your-Windows-Container-to-SF">Authoring deployment</A>
+<LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Deploy-container-to-SF">Deploying app</A>
 <LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Making-changes-to-your-application-in-SF">Making changes to application</A>
