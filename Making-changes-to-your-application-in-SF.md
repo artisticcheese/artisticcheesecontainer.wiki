@@ -52,3 +52,18 @@ Visual Studio script will provide detailed information about upgrade status whil
 This will be also present in SF UI as well 
 <IMG SRC="https://raw.githubusercontent.com/artisticcheese/artisticcheesecontainer/master/docs/images/sf7.PNG">
 
+We still deployed only Version1 of application which has a bug with missing "." in PI number. We need to upgrade application to Version2 to fix it. Plus we need to customize our application with environment variables to reset local administrator's username and password based on Environment Variables. Your `ServiceManifest.xml` will look like below<BR>
+```xml
+<CodePackage Name="Code" Version="1.0.3">
+    <EntryPoint>
+      <ContainerHost>
+        <ImageName>artisticcheese/iis:Version2</ImageName>
+      </ContainerHost>
+    </EntryPoint>
+    <EnvironmentVariables>
+      <EnvironmentVariable Name="containeradmin" Value="contadmin"/>
+      <EnvironmentVariable Name="containerpassword" Value="myPassword!"/>
+    </EnvironmentVariables>
+```
+Deploy application again to see results
+
