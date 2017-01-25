@@ -5,5 +5,6 @@ Open SF cluster administrator on http://localhost:19090 navigate to Applications
 <IMG SRC="https://raw.githubusercontent.com/artisticcheese/artisticcheesecontainer/master/docs/images/sf4.PNG">
 You can monitor SF deployment progress by watching status attribute for each of the hosts in cluster. While container binaries are being downloaded it will read as "In build"
 <IMG SRC="https://raw.githubusercontent.com/artisticcheese/artisticcheesecontainer/master/docs/images/sf5.PNG"><BR>
-
+Once it's done all your hosts shall read as "Ready" state.
+<IMG src="https://raw.githubusercontent.com/artisticcheese/artisticcheesecontainer/master/docs/images/sf8.PNG"><BR>
 Current configuration file calls for random port to be assigned for mapping container's port 80 on a SF host. To find which port was chosen 
