@@ -9,4 +9,15 @@ Once it's done all your hosts shall read as "Ready" state.
 <IMG src="https://raw.githubusercontent.com/artisticcheese/artisticcheesecontainer/master/docs/images/sf8.PNG"><BR>
 Current configuration file calls for random port to be assigned for mapping container's port 80 on a SF host. To find which port was chosen navigate to details of any host to find port which was chosen for your endpoint. In my case it was 20001.<BR>
 <IMG SRC="https://raw.githubusercontent.com/artisticcheese/artisticcheesecontainer/master/docs/images/sf9.PNG"><BR>
+You can test functionality of your webapp by issuing web request to all 3 hosts to verify it's working on all nodes.
+```powershell
+PS C:\> 1..3 | ForEach-Object {$b= "containerhost$_";Invoke-webrequest "http://$($b):20001/pi/service.svc/pi/40" | select @{N="Computer";Expression={$b}}, Content}
+
+Content                                    
+-------                                    
+"31415926535897932384626433832795028841971"
+"31415926535897932384626433832795028841971"
+"31415926535897932384626433832795028841971"
+```
+
 
