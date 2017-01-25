@@ -75,3 +75,5 @@ containerhost1 "3.1415926535897932384626433832795028841971"
 containerhost2 "3.1415926535897932384626433832795028841971"
 containerhost3 "3.1415926535897932384626433832795028841971"
 ```
+You also can verify that you in fact can login with username/password specified Environment Variables via IIS manager to IIS.<BR>
+<img src="https://raw.githubusercontent.com/artisticcheese/artisticcheesecontainer/master/docs/images/sf10.PNG">
