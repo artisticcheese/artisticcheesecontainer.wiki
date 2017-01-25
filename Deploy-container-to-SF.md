@@ -7,4 +7,6 @@ You can monitor SF deployment progress by watching status attribute for each of 
 <IMG SRC="https://raw.githubusercontent.com/artisticcheese/artisticcheesecontainer/master/docs/images/sf5.PNG"><BR>
 Once it's done all your hosts shall read as "Ready" state.
 <IMG src="https://raw.githubusercontent.com/artisticcheese/artisticcheesecontainer/master/docs/images/sf8.PNG"><BR>
-Current configuration file calls for random port to be assigned for mapping container's port 80 on a SF host. To find which port was chosen 
+Current configuration file calls for random port to be assigned for mapping container's port 80 on a SF host. To find which port was chosen navigate to details of any host to find port which was chosen for your endpoint. In my case it was 20001.<BR>
+<IMG SRC="https://raw.githubusercontent.com/artisticcheese/artisticcheesecontainer/master/docs/images/sf9.PNG"><BR>
+
