@@ -65,5 +65,13 @@ We still deployed only Version1 of application which has a bug with missing "." 
       <EnvironmentVariable Name="containerpassword" Value="myPassword!"/>
     </EnvironmentVariables>
 ```
-Deploy application again to see results
+Deploy application again to see results fixing a bug.
 
+```powershell
+PS c:\>1..3 | ForEach-Object {$b= "containerhost$_";Invoke-webrequest "http://$($b):20001/pi/service.svc/pi/40" | select @{N="Computer";Expression={$b}}, Content}
+Computer       Content                                     
+--------       -------                                     
+containerhost1 "3.1415926535897932384626433832795028841971"
+containerhost2 "3.1415926535897932384626433832795028841971"
+containerhost3 "3.1415926535897932384626433832795028841971"
+```
