@@ -92,8 +92,8 @@ Open browser on any of you cluster hosts and navigate to http://localhost:19080 
 Your UI will look similar to below. If you expand Nodes node you will 3 hosts you setup.<BR>
 <IMG SRC="https://raw.githubusercontent.com/artisticcheese/artisticcheesecontainer/master/docs/images/Capture6.PNG">
 
-
-
-
-
-
+<LI>Modify default location for docker images</LI>
+By default docker daemon will put images on your C drive which might not what you want to have in production environment since this will fill up pretty quickly. If you want to move this location to different drive create file called `daemon.json` with following content to redirect images to be stored on E: drive.<BR>
+```json
+{  "graph": "e:\\images"}
+```
