@@ -27,3 +27,4 @@
 <LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Deploying-your-Windows-Container-to-SF">Authoring deployment</A>
 <LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Deploy-container-to-SF">Deploying app</A>
 <LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Making-changes-to-your-application-in-SF">Making changes</A>
+<LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Scaling-Up-down-SF">Scaling SF</A>
