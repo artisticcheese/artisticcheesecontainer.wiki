@@ -20,3 +20,6 @@
 <LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Build-real-life-custom-container">Build production container</A>
 <LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Using-image-tags-for-deploying-different-versions-of-container">Using tags to versioning</A>
 <LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Using-docker-hub-to-distribute-images">Publish images to docker</A>
+</UL>
+<LI>
+<UL><a Href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Setting-up-Azure-Service-Fabric">Installing Service Fabric</a>
