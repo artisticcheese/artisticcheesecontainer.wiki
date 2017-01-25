@@ -12,4 +12,43 @@ To deploy changed application version has to be changed in 4 different files. Vi
 Right click on Application and choose "Publish". Make sure checkbox "Upgrade Application" is checked.
 <IMG SRC="https://raw.githubusercontent.com/artisticcheese/artisticcheesecontainer/master/docs/images/sf6.PNG">
 
+Visual Studio script will provide detailed information about upgrade status while it's being performed 
+```
+2>Copy application package succeeded
+2>Registering application type...
+2>Register application type succeeded
+2>Start upgrading application...
+2>
+2>
+2>ApplicationName                         : fabric:/Application2
+2>ApplicationParameters                   : { "PI_InstanceCount" = "-1" }
+2>TargetApplicationTypeVersion            : 1.0.3
+2>UpgradeKind                             : Rolling
+2>ForceRestart                            : False
+2>UpgradeMode                             : Monitored
+2>UpgradeReplicaSetCheckTimeout           : 49710.06:28:15
+2>FailureAction                           : Rollback
+2>HealthCheckRetryTimeout                 : 00:10:00
+2>HealthCheckWaitDuration                 : 00:00:00
+2>UpgradeDomainTimeout                    : 10675199.02:48:05.4775807
+2>UpgradeTimeout                          : 10675199.02:48:05.4775807
+2>ConsiderWarningAsError                  : 
+2>MaxPercentUnhealthyPartitionsPerService : 
+2>MaxPercentUnhealthyReplicasPerPartition : 
+2>MaxPercentUnhealthyServices             : 
+2>MaxPercentUnhealthyDeployedApplications : 
+2>ServiceTypeHealthPolicyMap              : 
+2>
+2>Waiting for upgrade...
+2>Waiting for upgrade...
+2>Waiting for upgrade...
+2>Waiting for upgrade...
+2>Waiting for upgrade...
+2>Waiting for upgrade...
+2>Waiting for upgrade...
+2>Waiting for upgrade...
+2>Waiting for upgrade...
+```
+This will be also present in SF UI as well 
+<IMG SRC="https://raw.githubusercontent.com/artisticcheese/artisticcheesecontainer/master/docs/images/sf7.PNG">
 
