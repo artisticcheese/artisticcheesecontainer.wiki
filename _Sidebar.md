@@ -24,3 +24,4 @@
 <LI><a href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Container-orchestration">Orchestrating container clusters</A>
 <UL>
 <LI><a Href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Setting-up-Azure-Service-Fabric">Installing Service Fabric</a>
+<LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Deploying-your-Windows-Container-to-SF">Authoring container deployment</A>
