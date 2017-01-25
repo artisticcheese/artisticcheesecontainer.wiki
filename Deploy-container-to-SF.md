@@ -1,0 +1,2 @@
+##Deploy container to SF
+To deploy your container to SF cluster right click on your Application and choose "Publish". Connection endpoint shall be already populated with IP address and port number of one of your cluster hosts
