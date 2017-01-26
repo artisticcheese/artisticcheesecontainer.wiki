@@ -13,4 +13,5 @@ SF will automatically also increase/decrease/move instances between servers duri
 Another advantage of using containers in general is ability to run them side by side with older version which can become pretty usefull during application upgrades.<BR>
 Go to applications nodes in SF and choose your application. In my case it's `Application2Type`. You will see all versions of applications you ever deployed to your cluster. You can remove them but more importangly you can instantiate older versions of application as well by clicking "Create App Instance".<BR>
 <IMG SRC="https://raw.githubusercontent.com/artisticcheese/artisticcheesecontainer/master/docs/images/sf13.PNG">
-
+Create a very first version of the app which still have a bug in displaying PI number. You can change application name to differentiate from current production version of the app. I chose "OldPIVersion". You will see now 2 versions of your application listed and as you remember original version had "-1" setup as far as number of instances is concerned and you will see this application being deployed to all 3 container hosts.
+<IMG SRC="https://raw.githubusercontent.com/artisticcheese/artisticcheesecontainer/master/docs/images/sf14.PNG">
