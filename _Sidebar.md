@@ -1,19 +1,19 @@
 <OL>
-<LI>[Basic Operations](https://github.com/artisticcheese/artisticcheesecontainer/wiki)
+<LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki">Basic operations
 <UL>
 <LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki">Set up dev environment</A>
 <LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/download images">Download Images</A>
 <LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/launching first container">Launching first container</A>
 <LI><a href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Logging-into-running-container">Logging into container</A>
 </UL>
-<LI>[Customise Containers](https://github.com/artisticcheese/artisticcheesecontainer/wiki/Customizing-Containers) 
+<LI><a href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Customizing-Containers">Customize Containers</A></LI> 
 <UL>
 <LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Customizing-Containers">Customize networking</A>
 <LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Customize-file-system">Customize file system</A>
 <LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Customize-resources">Customize resources</A>
 <LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Using-Group-Managed-Service-Account-(GMSA)-to-connect-to-AD-resources">Accessing Active Directory</A>
 </UL>
-<LI>[Build your own images](https://github.com/artisticcheese/artisticcheesecontainer/wiki/Building-your-own-images) 
+<LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Building-your-own-images">Build your own images</a> 
 <UL>
 <LI><A href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Build-your-image-by-committing-images">Build by commit</A>
 <LI><a href="https://github.com/artisticcheese/artisticcheesecontainer/wiki/Building-images-using-docker-files">Use dockerfiles</A>
