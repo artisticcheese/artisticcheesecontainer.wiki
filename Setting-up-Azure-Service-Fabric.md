@@ -32,6 +32,7 @@ Edit entries in `nodes` array to replace `iPAddress` values with names of your 3
     ]
 ```
 There is multitude of other parameters which can be changed in cluster config as well with details available on SF docs page <A href="https://docs.microsoft.com/en-us/azure/service-fabric">SF docs</A>
+
 3. Test and Create your cluster
 Test if all prerequisites are met by running `TestConfiguration.ps1` script in C:\sf folder and pointing to your modified `ClusterConfig.Unsecure.MultiMachine.json`.<BR>
 ```powershell
