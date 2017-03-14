@@ -1,9 +1,9 @@
 ## Installing and configuration Azure Service Fabric
 To install Service Fabric prepare 3 Windows Servers running Windows 2016. They can be standalone servers or Domain Joined. All examples below performed based no domain joined machines.
-<OL>
-<LI>Download and install Service Fabric standalone package<BR>
+
+1. Download and install Service Fabric standalone package
 Link to detailed instructions is <a href="https://docs.microsoft.com/en-us/azure/service-fabric/service-fabric-cluster-creation-for-windows-server">here.</A> Download is <a href="http://go.microsoft.com/fwlink/?LinkId=730690">here.</a> Once downloaded ZIP package extract to c:\sf\. There will be series of JSON files in that folder named with 2 different naming patterns. One is Dev and another one is MultiMachine. Another one is by authentication which will be used for cluster administration which is of 3 different types ("Unsecure", "Windows", "X509") which respectively allow to administer your SF cluster with no authentication, with Windows authentication or X509 certificates.
-<LI>Edit your cluster config </LI>
+2. Edit your cluster config 
 For testing/demo purposes we are going to use `Unsecure` cluster and `MultiMachine`. Open file called `ClusterConfig.Unsecure.MultiMachine.json` in c:\sf folder.<BR>
 Edit entries in `nodes` array to replace `iPAddress` values with names of your 3 SF hosts like below.
 ```json
@@ -32,7 +32,7 @@ Edit entries in `nodes` array to replace `iPAddress` values with names of your 3
     ]
 ```
 There is multitude of other parameters which can be changed in cluster config as well with details available on SF docs page <A href="https://docs.microsoft.com/en-us/azure/service-fabric">SF docs</A>
-<LI>Test and Create your cluster</LI>
+3. Test and Create your cluster
 Test if all prerequisites are met by running `TestConfiguration.ps1` script in C:\sf folder and pointing to your modified `ClusterConfig.Unsecure.MultiMachine.json`.<BR>
 ```powershell
 PS C:\sf> .\TestConfiguration.ps1 -ClusterConfigFilePath .\ClusterConfig.Unsecure.MultiMachine.json
@@ -53,7 +53,7 @@ FabricInstallable          : True
 DataDrivesAvailable        : True
 Passed                     : True
 ``` 
-<LI>Create your cluster based on your template</LI>
+4. Create your cluster based on your template
 Execute `CreateServiceFabricCluster.ps1` pointing to your JSON config file.<BR>
 ```powershell
 PS C:\sf> .\CreateServiceFabricCluster.ps1 -ClusterConfigFilePath .\ClusterConfig.Unsecure.MultiMachine.json -AcceptEUL
@@ -84,7 +84,7 @@ Successfully started FabricHostSvc on machine containerhost3
 Successfully started FabricHostSvc on machine containerhost2
 Your cluster is successfully created! You can connect and manage your cluster using Microsoft Azure Service Fabric Explorer or Powershell. To connect through Powershell, run 'Connect-ServiceFabricCluster [ClusterConnectionEndpoint]'.
 ```
-<LI>Check your cluster operation</LI>
+5. Check your cluster operation
 Service Fabric provides 2 ways of managing it. 
 * REST API against default 1900 endpoint
 * Web UI (by default running on 19080 port)
@@ -92,7 +92,7 @@ Open browser on any of you cluster hosts and navigate to http://localhost:19080 
 Your UI will look similar to below. If you expand Nodes node you will 3 hosts you setup.<BR>
 <IMG SRC="https://raw.githubusercontent.com/artisticcheese/artisticcheesecontainer/master/docs/images/Capture6.PNG">
 
-<LI>Modify default location for docker images</LI>
+6. Modify default location for docker images
 By default docker daemon will put images on your C drive which might not what you want to have in production environment since this will fill up pretty quickly. If you want to move this location to different drive create file called `daemon.json` with following content to redirect images to be stored on E: drive.<BR>
 ```json
 {  "graph": "e:\\images"}
