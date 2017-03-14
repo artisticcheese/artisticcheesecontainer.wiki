@@ -6,9 +6,9 @@ To prepare development environment
 ### Install docker
 1. Download docker beta (at the time of the writing) version of docker for Windows (https://download.docker.com/win/beta/InstallDocker.msi)
 2. Install docker and switch to Windows containers by right clicking on task bar icon
-<BR>
+
 ![](https://github.com/artisticcheese/artisticcheesecontainer/blob/master/docs/images/capture.png)
-<BR>
+
 
 3. If everything was done properly then you shall see white whale icon in taskbar
 
@@ -41,8 +41,8 @@ location of images on different drive then follow instructions below.
 1. Right click on docker image in taskbar and choose settings
 2. Switch to daemon tab and click "Advanced". Put location of the drive/folder where you want your images to be stored at
 
-<BR>
+
 ![](https://github.com/artisticcheese/artisticcheesecontainer/blob/master/docs/images/Capture1.PNG)
-<BR>
+
 
 [Next Section](download images)
