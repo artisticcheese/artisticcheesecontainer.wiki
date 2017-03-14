@@ -1,4 +1,4 @@
-##Deploy container to SF
+## Deploy container to SF
 To deploy your container to SF cluster right click on your Application and choose "Publish". Connection endpoint shall be already populated with IP address and port number of one of your cluster hosts. Verify that green checkbox is next to endpoint and click "Publish". Any errors will be reported in Output tab<BR>
 <IMG SRC="https://raw.githubusercontent.com/artisticcheese/artisticcheesecontainer/master/docs/images/SF3.PNG"><BR>
 Open SF cluster administrator on http://localhost:19090 navigate to Applications node. You shall see application "Application2Type" in my case listed. Keep expanding nodes untill you see instance of your application running represented by GUID along with which hosts this instance is being run on (all 3 hosts in our case since -1 was used as instance count).<BR>
