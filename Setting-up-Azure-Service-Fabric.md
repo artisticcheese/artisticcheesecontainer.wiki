@@ -1,4 +1,4 @@
-##Installing and configuration Azure Service Fabric
+## Installing and configuration Azure Service Fabric
 To install Service Fabric prepare 3 Windows Servers running Windows 2016. They can be standalone servers or Domain Joined. All examples below performed based no domain joined machines.
 <OL>
 <LI>Download and install Service Fabric standalone package<BR>
