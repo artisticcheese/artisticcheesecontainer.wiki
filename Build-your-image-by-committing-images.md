@@ -3,21 +3,21 @@ One of the options of creating docker images is committing running image after m
 One of common uses for this setup is patching systems. You can just apply patch to running container, commit the image, slap `latest` tag on it and start your application again and it will be running patched container.<BR>
 If you use `dockerfile` builds technique instead then you have to rebuild all your layers from ground up when new base/patched image from Microsoft is released which is cleaner and automatable solution but have a drawback or redoing all the layers on each patching cycle.<BR>
 Steps for committing image (same steps will be taken in next article using `dockerfile` instead)<BR>
-<OL>
-<LI>Launch docker container off `microsoft\iis` base image
+
++ Launch docker container off `microsoft\iis` base image
 ```powershell
 Run-ContainerImage -ImageIdOrName "artisticcheese/base:latest" -Detach -Name iis
 ```
-<LI>Login into running container using ISE (important to use ISE since we are going to edit files)
++ Login into running container using ISE (important to use ISE since we are going to edit files)
 ```powershell
 PS C:\WINDOWS\system32> Enter-PSSession -ContainerId (Get-Container iis).ID -RunAsAdministrator
 ```
-<LI>Create and start editing file start.ps1
++ Create and start editing file start.ps1
 ```powershell
 New-Item -Type File -path start.ps1
 psedit start.ps1
 ```
-<LI>Paste following DSC statement in ISE edit window and save it. (This saves file into container, which is awesome feature of ISE)
++ Paste following DSC statement in ISE edit window and save it. (This saves file into container, which is awesome feature of ISE)
 ```powershell
 Configuration BasicIIS
 {
@@ -96,7 +96,7 @@ Configuration BasicIIS
 BasicIIS -OutputPath .\BasicIIS
 Start-DscConfiguration -Wait -Verbose -Path .\BasicIIS -Force
 ```
-<LI>Execute your script
++ Execute your script
 ```powershell
 [a3cf5b7bb54e...]: PS C:\inetpub\wwwroot> .\start.ps1
 
@@ -138,7 +138,7 @@ VERBOSE: [A3CF5B7BB54E]: LCM:  [ End    Set      ]    in  135.5150 seconds.
 VERBOSE: Operation 'Invoke CimMethod' complete.
 VERBOSE: Time taken for configuration job to complete is 136.314 seconds
 ```
-<LI>Exit out of your container and stop it to commit image
++ Exit out of your container and stop it to commit image
 ```powershell
 [a3cf5b7bb54e...]: PS C:\inetpub\wwwroot> exit
 
@@ -150,7 +150,7 @@ RepoTags                                 ID                   Created           
 --------                                 --                   -------                        --------            
 artisticcheese/straightcommit:latest     sha256:8f3ea8e9c6... 1/23/2017 6:27:35 PM           9,661.71            
 ```
-<LI>Check the size of the layer you created.
++ Check the size of the layer you created.
 ```
 PS C:\WINDOWS\system32> docker history artisticcheese/straightcommit
 IMAGE               CREATED             CREATED BY                                      SIZE                COMMENT
