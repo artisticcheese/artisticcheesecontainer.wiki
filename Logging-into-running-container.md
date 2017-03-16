@@ -1,7 +1,7 @@
 # Ways to Login to Container
 There are 2 primary ways to interactively login to container
-<OL>
-<LI> Use `docker exec -it <containterID> powershell` command like below. You don't need exact <containerID> just a couple of letters from ID is enough. You can get ID of running container from "Get-Container" cmdlet.
+
+1.  Use `docker exec -it <containterID> powershell` command like below. You don't need exact <containerID> just a couple of letters from ID is enough. You can get ID of running container from "Get-Container" cmdlet.
 
 ```powershell
 PS C:\Users\admin> get-container
@@ -20,9 +20,7 @@ Copyright (C) 2016 Microsoft Corporation. All rights reserved.
 PS C:\> whoami
 user manager\containeradministrator
 ```
-</LI>
-<LI> 
-Login using `Enter-PSSession` cmdlet in following form `Enter-PSSession -ContainerID <containerID> -RunAsAdministrator`. To get <ContainerID> you can use following shortcut if you know automatically assigned name (like `hungry_banach` above. You can see prompt changes to containerID once logged in.
+2. Login using `Enter-PSSession` cmdlet in following form `Enter-PSSession -ContainerID <containerID> -RunAsAdministrator`. To get <ContainerID> you can use following shortcut if you know automatically assigned name (like `hungry_banach` above. You can see prompt changes to containerID once logged in.
 
 ```powershell
 PS C:\Users\admin> Enter-PSSession -ContainerId (Get-Container hungry_banach).ID -RunAsAdministrator
@@ -30,7 +28,7 @@ PS C:\Users\admin> Enter-PSSession -ContainerId (Get-Container hungry_banach).ID
 user manager\containeradministrator
 [41d3933032a1...]: PS C:\Users\ContainerAdministrator\Documents>
 ```
-</LI>
+
 
 
 ## You can explore around the container to see what is there and what is missing
