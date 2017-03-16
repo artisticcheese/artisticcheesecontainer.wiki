@@ -1,4 +1,4 @@
-#Ways to Login to Container
+# Ways to Login to Container
 There are 2 primary ways to interactively login to container
 <OL>
 <LI> Use `docker exec -it <containterID> powershell` command like below. You don't need exact <containerID> just a couple of letters from ID is enough. You can get ID of running container from "Get-Container" cmdlet.
