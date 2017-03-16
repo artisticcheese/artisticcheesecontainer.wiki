@@ -33,7 +33,7 @@ user manager\containeradministrator
 </LI>
 
 
-##You can explore around the container to see what is there and what is missing
+## You can explore around the container to see what is there and what is missing
 
 * Container name which seems to be first 14 characters of containerID
 
