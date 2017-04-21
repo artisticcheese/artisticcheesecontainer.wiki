@@ -1,4 +1,4 @@
-#Customizing container network
+# Customizing container network
 Default container network is automatically created during docker installation in 172.16.0.0/12 network. You can inspect your specific network config by executing `Get-ContainerNet` cmdlet.
 
 ```powershell
