@@ -10,8 +10,8 @@ Steps below will walk you through that process. My specific environment is descr
 <LI>ContainerHost3 runs SQL Express edition and will be used as a target for GMSA account connectivity
 </UL>
 
-<OL>
-<LI>Create GMSA account in AD </LI>
+
+1. Create GMSA account in AD
 
 ```powershell
 Import-module ActiveDirectory
@@ -19,7 +19,7 @@ Add-KdsRootKey –EffectiveTime ((get-date).addhours(-10));
 New-ADServiceAccount -Name container_host -DNSHostName servicefabric.artisticcheese.local -PrincipalsAllowedToRetrieveManagedPassword "Domain Controllers",
  "domain admins", "CN=Container Hosts,CN=Builtin, DC=artisticcheese, DC=local" -KerberosEncryptionType RC4, AES128, AES256
 ```
-<LI>Add container hosts computers to identified security group and verify their membership</LI>
+2. Add container hosts computers to identified security group and verify their membership</LI>
 ```powershell
 Get-ADGroupMember -Identity "CN=Container Hosts,CN=Builtin, DC=artisticcheese, DC=local"
 distinguishedName : CN=CONTAINERHOST2,CN=Computers,DC=artisticcheese,DC=local
@@ -39,7 +39,7 @@ SID               : S-1-5-21-2047204889-2527894210-3918991376-1111
 
 You need to reboot computers which are part of "Container Hosts" group for settings to take effect.
 
-<LI>Install GMSA account on servers which will use it. </LI>
+3. Install GMSA account on servers which will use it. 
 
 ```powershell
 Enable-WindowsOptionalFeature -FeatureName ActiveDirectory-Powershell -online -all
@@ -77,8 +77,7 @@ nltest /parentdomain
 artisticcheese.local. (1)
 The command completed successfully
 ```
-
-<LI>Test GMSA account</LI>
+4. Test GMSA account
 Login into your container via `Enter-PSsession` inside ISE (important since this will allow you to edit files remotely). Once inside container perform
 
 ```poweshell
