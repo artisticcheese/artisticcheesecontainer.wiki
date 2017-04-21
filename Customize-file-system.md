@@ -1,4 +1,5 @@
-##Accessing file system within windows container
+# Accessing file system within windows container
+
 Windows containers (as containers in general) have immutable underlying file system, that is once you shutdown container all your changes will be lost. Next time new container is launched it will start from clean slate. If you do need statefullness for your application then you can preserve state on external file system (to running container). For example on container host itself. You can map directory on your container to directory on container host. Any and all changes made within container to that directory now will be preserved even if you restart container.<BR>
 This can be quite usefull not only for preserving state but also for troubleshooting all sort of issues withing container. For example you can export event logs or configure Failed Requests Tracing in IIS to output logs in that folder and then use familiar UI tools external to running container to work with those logs.
 To map file system withing container to container host you pass Bindings parameter during container launch which identifies both directory withing container which will be used for mapping and directory on container host where it will be mapped into. 
