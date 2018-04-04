@@ -30,7 +30,7 @@ PS C:\Users\Administrator> (get-containerdetail modest_torvalds).NetworkSettings
 To verify IIS is in fact running and working issue GET / to container
 
 ```powershell
-PS C:\Users\Administrator> Invoke-WebRequest 172.28.23.14 | select -ExpandProperty headers
+PS C:\Users\Administrator> Invoke-WebRequest 172.28.23.14 -useBasicParsing | select -ExpandProperty headers
 
 Key            Value
 ---            -----
