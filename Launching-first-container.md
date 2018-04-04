@@ -60,7 +60,7 @@ It took 51s on my virtual x2 CPU machine. This is real OS with IIS which are com
 ```powershell
 PS C:\Users\Administrator> (get-containerdetail serene_austin).NetworkSettings.Networks["nat"].IPAddress
 172.28.23.230
-PS C:\Users\Administrator> Invoke-WebRequest 172.28.23.230 | select -ExpandProperty headers
+PS C:\Users\Administrator> Invoke-WebRequest 172.28.23.230 -UseBasicParsing | select -ExpandProperty headers
 
 Key            Value
 ---            -----
